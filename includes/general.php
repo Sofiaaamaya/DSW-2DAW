@@ -19,6 +19,14 @@ spl_autoload_register(function ($class_name) {
 
         case 'Template':
         case 'Idioma':
+        case 'Campo':
+        case 'Elemento':
+        case 'Formulario':
+        case 'Hidden':
+        case 'Date':
+        case 'Email':
+        case 'Select':
+        case 'Text':
             $subdirectorio = '';
         break;
 

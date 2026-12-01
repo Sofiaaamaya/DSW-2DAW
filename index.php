@@ -7,17 +7,14 @@
 
     $usuario = new Usuario();
 
-    switch($_GET['seccion'])
+    switch(Campo::val('seccion'))
     {
         case 'usuarios':
             //Cargamos la sección usuarios
 
-            $url_form = '/usuarios/'.$_GET['oper'];
+            $url_form = '/usuarios/'.Campo::val('oper');
 
-            
-            
-
-            switch($_GET ['oper'])
+            switch(Campo::val('oper'))
             {
 
                 case 'baja':
@@ -25,7 +22,7 @@
                     $operacion = Idioma::lit('eliminacion');
 
 
-                    $id = $_GET['pagina'];
+                    $id = Campo::val('pagina');
 
 
                    
@@ -36,7 +33,7 @@
 
                     $operacion = empty($operacion)? Idioma::lit('modificacion'): $operacion;
 
-                    $id = $_GET['pagina'];
+                    $id = Campo::val('pagina');
 
                     $url_form .= '/'.$id;
 
@@ -55,69 +52,28 @@
                     $boton_alta = "<input type=\"submit\" class=\"theme-primary btn-solid btn-styled\" value=\"". OPERACION ." de usuario\" />";
                     
                     $errores = false;
-                    $disabled = $_GET['oper'] == 'baja'?  " readonly=\"readonly\" " : '';
+                    $disabled = Campo::val('oper') == 'baja'?  " readonly=\"readonly\" " : '';
 
-                    if($_POST['paso'] == '1')
+                    $paso               = new Hidden(['nombre' => 'paso']);
+                    $identificador      = new Hidden(['nombre' => 'id']);
+                    $nombre             = new Text(['nombre'=>'nombre']);
+                    $apellido1          = new Text(['nombre'=>'apellido1']);
+                    $apellido2          = new Text(['nombre'=>'apellido2']);
+                    $email              = new Email(['nombre'=>'email']);
+                    $fecha_nacimiento   = new Date(['nombre'=>'fecha_nacimiento']);
+                    
+
+                    Formulario::cargar_elemento($paso);
+                    Formulario::cargar_elemento($identificador);
+                    Formulario::cargar_elemento($nombre);
+                    Formulario::cargar_elemento($apellido1);
+                    Formulario::cargar_elemento($apellido2);
+                    Formulario::cargar_elemento($email);
+                    Formulario::cargar_elemento($fecha_nacimiento);
+
+                    if(Campo::val('paso') == '1')
                     {
-
-                        $_texto_errores = '';
-
-                        if (strlen($_POST['nombre']) < 3)
-                        {
-
-                            $_error_nombre = 'error';
-                            $_texto_errores = '<p>- '. sprintf(Idioma::lit('error_caracteres'),'nombre','3') .'.</p>';
-                            
-                            $errores = true;
-                        }
-
-                        if (strlen($_POST['apellido1']) < 3)
-                        {
-
-                            $_error_apellido1 = 'error';
-                            $_texto_errores .= '<p>- '. sprintf(Idioma::lit('error_caracteres'),'Primer Apellido','3') .'.</p>';
-                            
-                            $errores = true;
-                        }
-                        
-                        if (strlen($_POST['apellido2']) < 3)
-                        {
-
-                            $_error_apellido2 = 'error';
-                            $_texto_errores .= '<p>- '. sprintf(Idioma::lit('error_caracteres'),'Segundo Apellido','3') .'.</p>';
-                            
-                            $errores = true;
-                        }
-                        
-
-                        if (!fecha_valida($_POST['fecha_nacimiento']))
-                        {
-
-                            $_error_fecha_nacimiento = 'error';
-                            $_texto_errores .= '<p>- '. sprintf(Idioma::lit('error_formato_invalido'),'Fecha Nacimiento') .'.</p>';
-                            
-                            $errores = true;
-                        }
-
-                        if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL))
-                        {
-
-                            $_error_email = 'error';
-                            $_texto_errores .= '<p>- '. sprintf(Idioma::lit('error_formato_invalido'),'E-mail') .'.</p>';
-                            
-                            $errores = true;
-                        }
-
-                        if ($errores)
-                        {
-                            $mensajes_errores = "
-                                <div class=\"info_errores mb-5 mt-5\" role=\"alert\">
-                                {$_texto_errores}
-                                </div>
-                            
-                            ";
-                        }
-                        else
+                        if(!Formulario::validacion())
                         {
                             $mensaje_exito = "
                                 <div class=\"alert theme-success  mb-5 mt-5\" role=\"alert\">
@@ -129,16 +85,16 @@
                             $disabled = " disabled=\"disabled\" ";
 
 
-                            switch($_GET['oper'])
+                            switch(Campo::val('oper'))
                             {
                                 case 'alta':
                                     
                                     $datos_insertar = array();
-                                    $datos_insertar['nombre']           = $_POST['nombre'];
-                                    $datos_insertar['apellido1']        = $_POST['apellido1'];
-                                    $datos_insertar['apellido2']        = $_POST['apellido2'];
-                                    $datos_insertar['fecha_nacimiento'] = $_POST['fecha_nacimiento'];
-                                    $datos_insertar['email']            = $_POST['email'];
+                                    $datos_insertar['nombre']           = Campo::val('nombre');
+                                    $datos_insertar['apellido1']        = Campo::val('apellido1');
+                                    $datos_insertar['apellido2']        = Campo::val('apellido2');
+                                    $datos_insertar['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
+                                    $datos_insertar['email']            = Campo::val('email');
 
 
                                     $usuario->insertar($datos_insertar);
@@ -147,19 +103,20 @@
                                 case 'modi':
 
                                     $datos_modificar = array();
-                                    $datos_modificar['nombre']           = $_POST['nombre'];
-                                    $datos_modificar['apellido1']        = $_POST['apellido1'];
-                                    $datos_modificar['apellido2']        = $_POST['apellido2'];
-                                    $datos_modificar['fecha_nacimiento'] = $_POST['fecha_nacimiento'];
-                                    $datos_modificar['email']            = $_POST['email'];
+                                    $datos_modificar['nombre']           = Campo::val('nombre');
+                                    $datos_modificar['apellido1']        = Campo::val('apellido1');
+                                    $datos_modificar['apellido2']        = Campo::val('apellido2');
+                                    $datos_modificar['fecha_nacimiento'] = Campo::val('fecha_nacimiento');
+                                    $datos_modificar['email']            = Campo::val('email');
 
                                     $usuario->modificar($datos_modificar,$id);
+
                                 break;
 
                                 case 'baja':
 
 
-                                    $usuario->eliminar($_POST['id']);
+                                    $usuario->eliminar(Campo::val('id'));
 
 
                                     ob_clean();
@@ -177,55 +134,28 @@
                     }
                     elseif(!empty($id))
                     {
-                        $_POST = $usuario->recuperar($id);
+                        $usuario->sincronizar_con_campo($id);
 
                     }
+/*
+        $this->nombre          = empty($datos['nombre'])         ? ''    : $datos['nombre'];
+        $this->type            = empty($datos['type'])           ? 'text': $datos['type'];
+        $this->literal_error   = empty($datos['literal_error'])  ? ''    : $datos['literal_error'];
+        $this->style_error     = empty($datos['style_error'])    ? ''    : $datos['style_error'];
+        $this->disabled        = empty($datos['disabled'])       ? ''    : $datos['disabled'];
+        $this->esqueleto       = empty($datos['esqueleto'])      ? True  : $datos['esqueleto'];
+        $this->options         = empty($datos['options'])        ? False : $datos['options'];
+*/                  
+                    Campo::val('paso',1);
 
-
+                    
 
                     echo "
                         <a href=\"/usuarios/listado/0\" class=\"btn-solid theme-info mb-5\">Volver <i class=\"bi bi-arrow-return-left\"></i></a>
                         <h1>". OPERACION ." de usuarios</h1>
-                        {$mensajes_errores}
-                        {$mensaje_exito}
-                        <form action=\"{$url_form}\" method=\"POST\">
 
-                            <input type=\"hidden\" name=\"paso\" value=\"1\" />
+                    ". Formulario::pintar($url_form,$boton_alta,$mensaje_exito);
 
-                            <input type=\"hidden\" name=\"id\" value=\"{$_POST['id']}\" />
-
-                            <div class=\"form-field mb-4 {$_error_nombre}\">
-                                <label for=\"nombreID\" class=\"form-label\">". Idioma::lit('nombre') ."</label>
-                                <input {$disabled} type=\"text\" name=\"nombre\" class=\"form-control\" id=\"nombreID\" value=\"{$_POST['nombre']}\" placeholder=\"". sprintf(Idioma::lit('introduce_tu'),'nombre') ."\">
-                            </div>
-
-                            <div class=\"form-field mb-4 {$_error_apellido1}\">
-                                <label for=\"apellido1ID\" class=\"form-label\">". Idioma::lit('apellido1') ."</label>
-                                <input {$disabled} type=\"text\" name=\"apellido1\" class=\"form-control\" id=\"apellido1ID\" value=\"{$_POST['apellido1']}\" placeholder=\"". sprintf(Idioma::lit('introduce_tu'),'Primer Apellido') ."\">
-                            </div>
-
-                            <div class=\"form-field mb-4 {$_error_apellido2}\">
-                                <label for=\"apellido2ID\" class=\"form-label\">". Idioma::lit('apellido2') ."</label>
-                                <input {$disabled} type=\"text\" name=\"apellido2\" class=\"form-control\" id=\"apellido2ID\" value=\"{$_POST['apellido2']}\" value=\"{$_POST['nombre']}\" placeholder=\"". sprintf(Idioma::lit('introduce_tu'),'Segundo apellido') ."\">
-                            </div>
-
-                            <div class=\"form-field mb-4 {$_error_fecha_nacimiento}\">
-                                <label for=\"fecha_nacimientoID\" class=\"form-label\">". Idioma::lit('fecha_nacimiento') ."</label>
-                                <input {$disabled} type=\"date\" name=\"fecha_nacimiento\" class=\"form-control\" id=\"fecha_nacimientoID\" value=\"{$_POST['fecha_nacimiento']}\" >
-                            </div>
-
-                            <div class=\"form-field mb-4 {$_error_email}\">
-                                <label for=\"emailID\" class=\"form-label\">". Idioma::lit('email') ."</label>
-                                <input {$disabled} type=\"email\" name=\"email\" class=\"form-control\" id=\"emailID\" value=\"{$_POST['email']}\" placeholder=\"". Idioma::lit('email_generico') ."\">
-                            </div>
-
-                            {$boton_alta}
-
-
-                        </form>
-                        
-
-                    ";
 
 
                 break;
@@ -234,7 +164,7 @@
 
                     $datos_usuarios = $usuario->listado([
                         'limit'  => TOTAL_PAGINAS_LISTADO
-                       ,'offset' => $_GET['pagina'] * TOTAL_PAGINAS_LISTADO
+                       ,'offset' => Campo::val('pagina') * TOTAL_PAGINAS_LISTADO
 
                     ]);
 
@@ -289,8 +219,8 @@
                     }
 
                     $url_anterior = '';
-                    if ($_GET['pagina'] != "0")
-                    {   $pagina_anterior = $_GET['pagina'] - 1;
+                    if (Campo::val('pagina') != "0")
+                    {   $pagina_anterior = Campo::val('pagina') - 1;
                         $url_anterior = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_anterior}\">".Idioma::lit('anterior')."</a></li>";
                     }
 
@@ -298,9 +228,9 @@
 
                     $url_siguiente = '';
 
-                    if($total_registros > (($_GET['pagina'] + 1) * TOTAL_PAGINAS_LISTADO))
+                    if($total_registros > ((Campo::val('pagina') + 1) * TOTAL_PAGINAS_LISTADO))
                     {
-                        $pagina_siguiente = $_GET['pagina'] + 1;
+                        $pagina_siguiente = Campo::val('pagina') + 1;
                         $url_siguiente = "<li class=\"page-item\"><a class=\"page-link\" href=\"/usuarios/listado/{$pagina_siguiente}\">".Idioma::lit('siguiente')."</a></li>";
                     }
                 break;
@@ -331,7 +261,25 @@
         default:
 
 
+            $selector_isla = new Select([
+                'nombre' => 'isla',
+                'options' => [
+                    '' => Idioma::lit('selecciona_isla'),
+                    'lanzarote' => 'Lanzarote',
+                    'fuerteventura' => 'Fuerteventura',
+                    'gran_canaria' => 'Gran Canaria'
+                ]
+            ]);
+
             echo "
+
+                <section class=\"mb-4\">
+                    <h2>". Idioma::lit('ejemplo_select') ."</h2>
+                    <form action=\"/\" method=\"GET\">
+                        {$selector_isla->pintar()}
+                        <button type=\"submit\" class=\"btn-solid theme-primary\">". Idioma::lit('probar') ."</button>
+                    </form>
+                </section>
             
                 <div id=\"carouselStacked\" class=\"carousel slide\">
                     <div class=\"d-flex justify-content-between align-items-center\">

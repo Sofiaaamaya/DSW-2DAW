@@ -15,3 +15,6 @@ email:E-mail
 alta_usuario:User Registration
 anterior:Previous
 siguiente:Next
+ejemplo_select:Select example
+selecciona_isla:Select an island
+probar:Try
