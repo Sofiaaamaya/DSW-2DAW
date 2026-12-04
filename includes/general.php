@@ -23,15 +23,28 @@ spl_autoload_register(function ($class_name) {
         case 'Elemento':
         case 'Formulario':
         case 'Hidden':
+        case 'Select':
+        case 'Radio':
+        case 'Checkbox':
         case 'Date':
         case 'Email':
-        case 'Select':
         case 'Text':
             $subdirectorio = '';
         break;
 
         default:
-            $subdirectorio = 'modelo/';
+
+            /*
+            if (strpos($class_name,'Controlador'))
+            {
+                $subdirectorio = 'controlador/';    
+            }
+            else
+                $subdirectorio = 'modelo/';
+            */
+
+
+            $subdirectorio = strpos($class_name,'Controlador')? 'controlador/' : 'modelo/';
         break;
 
     }
