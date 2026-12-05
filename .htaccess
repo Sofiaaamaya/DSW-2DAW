@@ -3,7 +3,9 @@ RewriteEngine On
 
 
 RewriteRule ^usuarios/([^/]+)/([0-9]+)/?$ index.php?seccion=usuarios&oper=$1&pagina=$2&id=$2 [L]
-
 RewriteRule ^usuarios/([^/]+)/?$ index.php?seccion=usuarios&oper=$1 [L]
+
+RewriteRule ^peliculas/([^/]+)/([0-9]+)/?$ index.php?seccion=peliculas&oper=$1&pagina=$2&id=$2 [L]
+RewriteRule ^peliculas/([^/]+)/?$ index.php?seccion=peliculas&oper=$1 [L]
 
 #RewriteRule ^producto/([0-9]+)$ index.php?seccion=producto&id=$1 [L]

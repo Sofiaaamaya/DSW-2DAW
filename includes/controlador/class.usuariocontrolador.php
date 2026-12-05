@@ -2,9 +2,6 @@
 
 class UsuarioControlador
 {
-
-
-
     static function pintar()
     {
         $contenido = '';
@@ -12,7 +9,6 @@ class UsuarioControlador
         switch(Campo::val('oper'))
         {
             case 'cons':
-                
                 $contenido = self::cons();
             break;
             case 'modi':

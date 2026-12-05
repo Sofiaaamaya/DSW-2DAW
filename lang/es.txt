@@ -1,4 +1,5 @@
 usuarios:Usuarios    
+peliculas:Peliculas    
 eliminacion:Eliminación
 modificacion:Modificación
 alta:Alta
@@ -17,9 +18,17 @@ apellido2:Segundo Apellido
 fecha_nacimiento:Fecha Nacimiento
 email:E-mail
 alta_usuario:Alta de usuario
+alta_pelicula:Alta de pelicula
 anterior:Anterior
 siguiente:Siguiente
 valor_obligatorio: El valor es obligatorio
 ejemplo_select:Ejemplo de Select
 selecciona_isla:Selecciona una isla
 probar:Probar
+
+
+titulo:Titulo
+director:Director
+fecha_estreno:Fecha estreno
+genero:Genero
+disponible:Estado

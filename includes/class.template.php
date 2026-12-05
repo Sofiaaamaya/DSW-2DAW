@@ -40,6 +40,11 @@ class Template{
                 $contenido = UsuarioControlador::pintar();
 
             break;
+            case 'peliculas':
+                               
+                $contenido = PeliculaControlador::pintar();
+
+            break;
 
             default:
 
@@ -73,7 +78,8 @@ class Template{
                     ,'descripcion' => '$descripcion'
             ]).
                 $template->render('nav',[
-                    'usuarios'      => Idioma::lit('usuarios')
+                    'usuarios'      => Idioma::lit('usuarios'),
+                    'peliculas'      => Idioma::lit('peliculas')
             ])
         
         ;

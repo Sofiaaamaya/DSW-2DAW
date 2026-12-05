@@ -2,6 +2,7 @@ usuarios:Users
 eliminacion:Deletion
 modificacion:Modification
 alta:Addition
+peliculas:Peliculas  
 error_caracteres:%s must contain at least %s characters
 error_formato_invalido:%s does not have a valid format
 operacion_exito:Operation completed successfully

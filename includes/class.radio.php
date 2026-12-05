@@ -34,17 +34,10 @@ function __construct($datos=[])
           </div>
         ";
       }
+      
+      $valor = Campo::val($this->nombre);
+      if($valor === null || $valor === ''){
 
-      $html .= $this->literal_error;
-      $html .= $this->post_envoltorio;
-
-      return $html;
-
-    }
-
-    function validar()
-    {
-      if(empty(Campo::val($this->nombre))){
         $this->error = true;
         Formulario::$numero_errores++;
       }
